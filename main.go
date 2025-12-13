@@ -8,9 +8,9 @@ import (
 )
 
 type item struct {
-	id string `json:"id"`
-	name string `json:"name"`
-	shortName string `json:"shortName"`
+	Id string `json:"id"`
+	Name string `json:"name"`
+	ShortName string `json:"shortName"`
 }
 
 type itemsData struct {
@@ -22,7 +22,7 @@ type itemsResponse struct {
 }
 const PORT = 8080
 
-func getItems() []item {
+func getItems() itemsResponse {
 
 	query := `{"query": "{items {id name shortName}}"}`
 	resp, err := http.Post("https://api.tarkov.dev/graphql", "application/json", bytes.NewBuffer([]byte(query)))
@@ -30,19 +30,16 @@ func getItems() []item {
 	// Process the response and extract items
 	if err != nil {
 		fmt.Println("Error making POST request:", err)
-		return nil
+		return itemsResponse{}
 	}
 	defer resp.Body.Close()
 	var result itemsResponse
-	err = json.NewDecoder(resp.Body).Decode(&result)
-	if err != nil {
+    err = json.NewDecoder(resp.Body).Decode(&result)
+    if err != nil {
         fmt.Println("Error decoding response:", err)
-        return nil
+        return itemsResponse{}
     }
-	fmt.Println("returning value is:", result.Data.Items)
-	return result.Data.Items
-	
-
+    return result
 }
 
 func getItemByName(name string) *item {
@@ -50,7 +47,7 @@ func getItemByName(name string) *item {
 }
 func handleRequest(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Handling request...")
-
+	w.Header().Set("Access-Control-Allow-Origin","*")
 	if r.Method == http.MethodGet {
 		switch r.URL.Path {
 			case "/items":
