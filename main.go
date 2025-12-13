@@ -48,6 +48,12 @@ func getItemByName(name string) *item {
 func handleRequest(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Handling request...")
 	w.Header().Set("Access-Control-Allow-Origin","*")
+	w.Header().Set("Access-Control-Allow-Methods","GET, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers","Content-Type")
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
 	if r.Method == http.MethodGet {
 		switch r.URL.Path {
 			case "/items":
