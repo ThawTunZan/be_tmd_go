@@ -55,12 +55,12 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method == http.MethodGet {
 		switch r.URL.Path {
-			case "/items":
+			case "/api/items":
 				items := getItems()
 				w.Header().Set("Content-Type","application/json")
 				jsonData,_ := json.Marshal(items)
 				w.Write(jsonData)
-			case "/item":
+			case "/api/item":
 				name := r.URL.Query().Get("name")
 				item := getItemByName(name)
 				w.Header().Set("Content-Type", "application/json")
