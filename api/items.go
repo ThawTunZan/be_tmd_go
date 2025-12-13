@@ -45,7 +45,7 @@ func getItems() itemsResponse {
 func getItemByName(name string) *item {
 	return nil
 }
-func handleRequest(w http.ResponseWriter, r *http.Request) {
+func Handler(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Handling request...")
 	w.Header().Set("Access-Control-Allow-Origin","*")
 	w.Header().Set("Access-Control-Allow-Methods","GET, OPTIONS")
@@ -73,9 +73,4 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 	
 	}
 	
-}
-func main() {
-	fmt.Println("Starting server on :8080")
-	http.ListenAndServe(fmt.Sprintf(":%d", PORT), http.HandlerFunc(handleRequest))
-
 }
