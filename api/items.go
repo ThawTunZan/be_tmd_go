@@ -20,7 +20,6 @@ type itemsData struct {
 type itemsResponse struct {
 	Data itemsData `json:"data"`
 }
-const PORT = 8080
 
 func getItems() itemsResponse {
 
